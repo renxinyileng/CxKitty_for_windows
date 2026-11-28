@@ -72,9 +72,9 @@
 
 ### 💻本地化构建项目
 
-使用 Python 版本 >= 3.11, < 3.14, 以及 poetry >= 2.0
+使用 Python 版本 >= 3.12, < 3.15, 以及 poetry >= 2.0
 
-> 本 fork 提供了自动准备运行环境的脚本（会自动下载最新的 3.13.x），
+> 本 fork 提供了自动准备运行环境的脚本（会自动下载最新的 3.14.x），
 > 见仓库根目录的 [README](../README.md)，无需手工执行下面的步骤。
 
 clone 项目到本地，并使用 poetry 安装依赖和管理 venv
@@ -115,7 +115,7 @@ poetry run python3 main.py
 docker pull socialsisteryi/cx-kitty
 ```
 
-> 该镜像由**上游**发布，不包含本 fork 的依赖升级与 Python 3.13 相关改动，
+> 该镜像由**上游**发布，不包含本 fork 的依赖升级与 Python 3.14 相关改动，
 > 想用本仓库的版本请按下面的步骤自行构建。
 
 手动构建镜像（注意构建上下文是 `app/`，Dockerfile 在其中）

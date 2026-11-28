@@ -3,11 +3,11 @@
 # 为 CxKitty 准备 macOS 运行环境。
 #
 # python.org 只为 Windows 提供"嵌入式发行版", macOS 侧只有需要 sudo 的 .pkg 安装器,
-# 因此这里的做法是: 找一个可用的 Python (优先 3.13), 建立 .venv 并装好依赖。
+# 因此这里的做法是: 找一个可用的 Python (优先 3.14), 建立 .venv 并装好依赖。
 # 若系统里一个合适的解释器都没有, 而机器上装了 uv, 就用 uv 下载一份独立构建的
-# 最新 3.13 —— 这是免 sudo 情况下最接近"自动下载指定版本"的方案。
+# 最新 3.14 —— 这是免 sudo 情况下最接近"自动下载指定版本"的方案。
 #
-# Intel 与 Apple Silicon 均可, 全部依赖都提供对应的 cp313 wheel。
+# Intel 与 Apple Silicon 均可, 全部依赖都提供对应的 cp314 wheel。
 #
 # 用法:
 #   ./scripts/setup-macos.sh
@@ -16,10 +16,10 @@
 #
 set -euo pipefail
 
-PYTHON_SERIES="3.13"
+PYTHON_SERIES="3.14"
 # 与 app/pyproject.toml 的 requires-python 保持一致
-MIN_MINOR=11
-MAX_MINOR=13
+MIN_MINOR=12
+MAX_MINOR=14
 INDEX_URL=""
 FORCE=0
 

@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     自动完成以下工作:
-      1. 从 python.org 探测 3.13 系列中最新的、且提供 Windows 嵌入式发行版的补丁版本
+      1. 从 python.org 探测 3.14 系列中最新的、且提供 Windows 嵌入式发行版的补丁版本
       2. 下载并解压该嵌入式解释器到仓库根目录的 runtime\
       3. 修改 pythonXYZ._pth, 启用 site 并把 app\ 加入模块搜索路径
       4. 通过 get-pip.py 装上 pip, 再按 app\requirements.txt 安装全部依赖
@@ -16,7 +16,7 @@
     手工删过包) 只补装依赖, 不重下解释器; 需要整个重装时加 -Force。
 
 .PARAMETER PythonSeries
-    要安装的 Python 主版本系列, 默认 3.13。
+    要安装的 Python 主版本系列, 默认 3.14。
 
 .PARAMETER IndexUrl
     pip 使用的镜像源。默认留空, 即使用 requirements.txt 里自带的 --index-url。
@@ -31,7 +31,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$PythonSeries = "3.13",
+    [string]$PythonSeries = "3.14",
     [string]$IndexUrl = "",
     [switch]$Force
 )
@@ -129,7 +129,7 @@ function Set-PthFile {
     if (-not $pth) { throw "在 $RuntimeDir 下没有找到 ._pth 文件" }
 
     Write-Step "配置 $($pth.Name) ..."
-    # python313._pth -> python313, 对应的标准库压缩包即 python313.zip
+    # python314._pth -> python314, 对应的标准库压缩包即 python314.zip
     $stdlibZip = [IO.Path]::GetFileNameWithoutExtension($pth.Name)
     $lines = @(
         "${stdlibZip}.zip"
