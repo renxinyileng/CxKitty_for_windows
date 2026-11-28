@@ -4,4 +4,5 @@ session/
 logs/
 questions.*
 export/*
-faces/*login_qr.png
+faces/*
+login_qr.png

@@ -22,7 +22,7 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            name: Windows (嵌入式 3.13)
+            name: Windows (嵌入式 3.14)
           - os: ubuntu-latest
             name: Linux (venv)
           - os: macos-latest
@@ -58,12 +58,12 @@ jobs:
           [ ! -e .venv ] || { echo "本平台不应自动创建 .venv"; exit 1; }
           echo "ok: 缺环境时只提示, 未自动安装"
 
-      # runner 镜像升级后系统 Python 可能超出项目支持范围, 显式准备 3.13。
+      # runner 镜像升级后系统 Python 可能超出项目支持范围, 显式准备 3.14。
       - name: 准备受支持的 Python (Unix)
         if: runner.os != 'Windows'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.14'
 
       - name: 准备环境 (Windows)
         if: runner.os == 'Windows'
@@ -164,7 +164,7 @@ jobs:
         if: runner.os == 'Windows'
         run: .\scripts\setup-windows.ps1
 
-      # 用旧的 qrcode 验证版本漂移后的自动同步, 不安装已知有漏洞的 multidict。
+      # 用旧的 qrcode 验证版本漂移后的自动同步, 不安装已知有漏洞的包。
       - name: 旧依赖自动升级检查 (Windows)
         if: runner.os == 'Windows'
         run: |
@@ -188,16 +188,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.14'
       - name: 安装 poetry
         run: |
-          pipx install "poetry==2.5.1"
-          pipx inject poetry "poetry-plugin-export==1.10.1"
+          pipx install "poetry==2.5.2"
+          pipx inject poetry "poetry-plugin-export==1.10.2"
       - name: 校验 pyproject 与 lock 一致
         working-directory: app
         run: |
-          poetry check
-          poetry check --lock
+          poetry check --strict
+          poetry check --lock --strict
           poetry export --only main --without-hashes --format requirements.txt --output "$RUNNER_TEMP/requirements.txt"
           diff -u requirements.txt "$RUNNER_TEMP/requirements.txt"
       - name: 按 lock 安装依赖
@@ -217,7 +217,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.13'
+          python-version: '3.14'
       - name: 安装审计工具
         run: python -m pip install "pip-audit==2.10.1"
       - name: 审计全部运行及开发依赖

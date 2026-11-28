@@ -32,25 +32,25 @@ class VersionCheckTests(unittest.TestCase):
             return check_env.version_issues(self.requirements)
 
     def test_rejects_old_transitive_dependency(self):
-        issues = self.check_versions("multidict==6.9.1\n", {"multidict": "6.7.1"})
+        issues = self.check_versions("soupsieve==4.1.3\n", {"soupsieve": "2.9.1"})
         self.assertEqual(len(issues), 1)
-        self.assertIn("6.7.1", issues[0])
-        self.assertIn("==6.9.1", issues[0])
+        self.assertIn("2.9.1", issues[0])
+        self.assertIn("==4.1.3", issues[0])
 
     def test_current_versions_pass_with_index_comments_and_bom(self):
         self.assertEqual(
             self.check_versions(
                 "--index-url https://pypi.org/simple\n\n# locked dependency\n"
-                "multidict==6.9.1\n",
-                {"multidict": "6.9.1"},
+                "multidict==7.2.1\n",
+                {"multidict": "7.2.1"},
             ),
             [],
         )
 
     def test_platform_markers_select_correct_opencv(self):
         requirements = (
-            'opencv-python==5.0.0.93; sys_platform == "win32" or sys_platform == "darwin"\n'
-            'opencv-python-headless==5.0.0.93; sys_platform == "linux"\n'
+            'opencv-python==5.1.0.95; sys_platform == "win32" or sys_platform == "darwin"\n'
+            'opencv-python-headless==5.1.0.95; sys_platform == "linux"\n'
         )
         for platform in ("win32", "darwin", "linux"):
             package = "opencv-python-headless" if platform == "linux" else "opencv-python"
@@ -58,13 +58,13 @@ class VersionCheckTests(unittest.TestCase):
             with self.subTest(platform=platform), patch(
                 "packaging.markers.default_environment", return_value=environment
             ):
-                self.assertEqual(self.check_versions(requirements, {package: "5.0.0.93"}), [])
+                self.assertEqual(self.check_versions(requirements, {package: "5.1.0.95"}), [])
 
     def test_missing_transitive_dependency_fails(self):
-        self.assertEqual(self.check_versions("multidict==6.9.1\n", {}), ["缺少 multidict"])
+        self.assertEqual(self.check_versions("multidict==7.2.1\n", {}), ["缺少 multidict"])
 
     def test_malformed_version_fails(self):
-        self.assertTrue(self.check_versions("multidict==6.9.1\n", {"multidict": "broken"}))
+        self.assertTrue(self.check_versions("multidict==7.2.1\n", {"multidict": "broken"}))
 
     def test_malformed_requirements_fail(self):
         self.assertTrue(self.check_versions("not a requirement!\n", {}))
@@ -84,7 +84,7 @@ class VersionCheckTests(unittest.TestCase):
 
     def test_main_rejects_version_mismatch_even_when_modules_exist(self):
         with patch.object(check_env, "missing_packages", return_value=[]), patch.object(
-            check_env, "version_issues", return_value=["multidict: 需要升级"]
+            check_env, "version_issues", return_value=["soupsieve: 需要升级"]
         ), patch.object(sys, "argv", ["check_env.py", "--quiet"]):
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
@@ -92,10 +92,11 @@ class VersionCheckTests(unittest.TestCase):
             self.assertEqual(output.getvalue(), "")
 
     def test_unsupported_python_does_not_skip_all_version_checks(self):
-        with patch.object(sys, "version_info", (3, 14, 0)), patch.object(
-            sys, "argv", ["check_env.py", "--quiet"]
-        ):
-            self.assertEqual(check_env.main(), 1)
+        for version in ((3, 11, 9), (3, 15, 0)):
+            with self.subTest(version=version), patch.object(
+                sys, "version_info", version
+            ), patch.object(sys, "argv", ["check_env.py", "--quiet"]):
+                self.assertEqual(check_env.main(), 1)
 
 
 if __name__ == "__main__":

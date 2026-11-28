@@ -107,9 +107,9 @@ def version_issues(requirements: Path = REQUIREMENTS) -> list[str]:
 def main() -> int:
     quiet = "--quiet" in sys.argv[1:]
     # 避免不受支持的 Python 跳过清单里所有 python_version 标记后误报通过。
-    if not (3, 11) <= sys.version_info[:2] < (3, 14):
+    if not (3, 12) <= sys.version_info[:2] < (3, 15):
         if not quiet:
-            print("Python 版本不受支持, 需要 >=3.11,<3.14, 请重新准备运行环境")
+            print("Python 版本不受支持, 需要 >=3.12,<3.15, 请重新准备运行环境")
         return 1
     missing = missing_packages()
     issues = version_issues()
